@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Интерактивный разрез тензорного процессора LinQ: слои, архитектура и режимы просмотра" />
+    <title>LinQ · 3D-разрез тензорного процессора</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-snpINKLR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DrBsmMYu.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">LINQ · ИНТЕРАКТИВНАЯ СХЕМА</div>
+          <h1>Тензорный процессор · разрез кристалла</h1>
+        </div>
+        <div class="topbar-note">Функциональная архитектура<br />не топология конкретного чипа</div>
+      </header>
+
+      <aside class="sidebar">
+        <section>
+          <div class="section-heading">
+            <span>Слои кристалла</span>
+            <button id="show-all" class="text-button" type="button">Показать все</button>
+          </div>
+          <div id="layer-list" class="layer-list" aria-label="Слои модели"></div>
+        </section>
+
+        <section class="control-section">
+          <label class="slider-label" for="cover-lift">
+            <span>Разнос крышки</span>
+            <output id="cover-value">25%</output>
+          </label>
+          <input id="cover-lift" type="range" min="0" max="100" step="5" value="25" />
+          <button id="reset-layers" class="secondary-button" type="button">Восстановить исходные слои</button>
+        </section>
+
+        <section class="flow-section">
+          <div class="small-label">ПОТОК ДАННЫХ</div>
+          <div class="flow"><span>HBM</span><b>→</b><span>SRAM</span><b>→</b><span>MXU</span><b>→</b><span>Результат</span></div>
+        </section>
+      </aside>
+
+      <main id="viewport-wrap">
+        <div id="loading" role="status"><span class="loader"></span>Загрузка 3D-модели…</div>
+        <div id="error" hidden></div>
+        <div class="view-toolbar" aria-label="Ракурс камеры">
+          <button data-view="iso" class="active" type="button">Изометрия</button>
+          <button data-view="top" type="button">Сверху</button>
+          <button data-view="front" type="button">Спереди</button>
+          <button id="reset-view" type="button">Сброс вида</button>
+        </div>
+        <div id="selection-info" class="selection-info">
+          <div class="small-label">ВЫБЕРИТЕ БЛОК</div>
+          <p>Кликните по элементу кристалла или его названию в списке слоёв.</p>
+        </div>
+        <button id="focus-selected" class="focus-button" type="button" disabled>Фокус на блоке</button>
+        <div class="viewport-hint">ЛКМ — вращение · колесо — масштаб · ПКМ — сдвиг</div>
+      </main>
+    </div>
+  </body>
+</html>
